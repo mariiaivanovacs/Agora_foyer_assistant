@@ -40,7 +40,7 @@ export function Analytics({ data, now }: { data: Dashboard; now: number }) {
           ) : (
             <div className="h-[240px] px-2 pb-2 pt-3 lg:h-auto lg:min-h-[200px] lg:flex-1" role="img" aria-label={`Arrivals per 10 minutes, ${total} total, peak ${peak.n} at ${peak.t}`}>
               <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={series} margin={{ top: 8, right: 12, left: -18, bottom: 0 }}>
+                <AreaChart data={series} margin={{ top: 8, right: 22, left: -18, bottom: 0 }}>
                   <CartesianGrid vertical={false} stroke="var(--line)" />
                   <XAxis dataKey="t" tick={{ fill: "var(--slate)", fontSize: 11, fontFamily: "var(--font-jetbrains)" }} tickLine={false} axisLine={{ stroke: "var(--line)" }} interval="preserveStartEnd" minTickGap={24} />
                   <YAxis allowDecimals={false} tick={{ fill: "var(--slate)", fontSize: 11, fontFamily: "var(--font-jetbrains)" }} tickLine={false} axisLine={false} width={40} />

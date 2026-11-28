@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { db, getEvent } from "@/lib/db";
 import { isOrganizer } from "@/lib/auth";
 import { activeAnnouncements } from "@/lib/organizer";
+import { hasPhoto } from "@/lib/scan-photos";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -85,7 +86,7 @@ export async function GET(req: NextRequest) {
     ...(r.checkedInAt || r.lastOk !== 0 ? {} : { failReason: r.lastReason || "Scan failed" }),
   }));
 
-  // Last 6 scan attempts. Camera frames are never stored (privacy rule FR-H5), so imageUrl is always null.
+  // Last 6 scan attempts. imageUrl = camera photo kept in memory for 10 min (lib/scan-photos.ts), organizers only.
   const scans = (
     d
       .prepare(
@@ -94,7 +95,7 @@ export async function GET(req: NextRequest) {
          ORDER BY s.id DESC LIMIT 6`,
       )
       .all() as { id: number; at: string; point: string; ok: number; name: string | null; reason: string | null }[]
-  ).map((r) => ({ ...r, ok: r.ok === 1, imageUrl: null }));
+  ).map((r) => ({ ...r, ok: r.ok === 1, imageUrl: hasPhoto(r.id) ? `/api/scans/${r.id}/photo` : null }));
 
   const failedCheckins = (d.prepare("SELECT COUNT(*) n FROM scan WHERE ok = 0").get() as { n: number }).n;
 

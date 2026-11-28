@@ -2,12 +2,10 @@ import Link from "next/link";
 import { Mark } from "@/components/kiosk/Mark";
 
 export default function Home() {
+  // Start page shows only the dashboard (Maria, demo). The other pages still work at their own
+  // addresses: /kiosk/entrance, /kiosk/level2, /scan/entrance, /badges.
   const links = [
-    { href: "/kiosk/entrance", label: "Kiosk · Main entrance", note: "Voice + text front desk" },
-    { href: "/kiosk/level2", label: "Kiosk · Level 2 lobby", note: "Second reception point" },
-    { href: "/scan/entrance", label: "QR scanner", note: "Browser camera as the reader" },
     { href: "/dashboard", label: "Organizer dashboard", note: "Live arrivals and open cases" },
-    { href: "/badges", label: "Test badges", note: "Show or download attendee QR codes" },
   ];
   return (
     <main className="mx-auto max-w-2xl px-6 py-12">

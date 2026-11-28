@@ -16,11 +16,11 @@ export function HelpRequests({ cases, onDone, now }: { cases: Dashboard["openCas
       ) : (
         <ul className="lg:min-h-0 lg:overflow-auto">
           {sorted.map((c) => (
-            <li key={c.id} className="flex flex-wrap items-center gap-3 border-b border-l-4 border-b-line border-l-signal px-4 py-3 last:border-b-0">
+            <li key={c.id} className="flex flex-col gap-3 border-b border-l-4 border-b-line border-l-signal px-4 py-3 last:border-b-0 sm:flex-row sm:items-center">
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <b className="text-[15px]">{c.description}</b>
-                  <Chip tone="warn">{c.category}</Chip>
+                  <Chip tone="warn">{c.category.replace(/_/g, " ")}</Chip>
                 </div>
                 <div className="mt-0.5 font-mono text-xs text-slate">
                   #{c.id} · {c.point} · {ago(c.createdAt, now)} ago · {claimed.has(c.id) ? <span className="text-cobalt">you&apos;re on it</span> : "unclaimed"}

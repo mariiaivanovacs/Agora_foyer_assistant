@@ -65,7 +65,29 @@ export function Participants({ attendees, onCheckIn, sample }: {
         {rows.length === 0 ? (
           <p className="p-4 text-sm text-slate">{attendees.length === 0 ? "No one registered yet." : "No one matches this filter."}</p>
         ) : (
-          <table className="w-full min-w-[560px] text-left text-sm">
+          <>
+          <ul className="sm:hidden">
+            {rows.map((a) => (
+              <li key={a.code} className="flex items-center gap-3 border-b border-line px-4 py-2.5 last:border-0">
+                <div className="min-w-0 flex-1">
+                  <b className="block truncate">{a.name}</b>
+                  <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+                    {a.status === "in" ? <Chip tone="ok">In · {a.checkedInAt ? clock(a.checkedInAt) : ""}</Chip>
+                      : a.status === "failed" ? <Chip tone="fail">Failed</Chip>
+                      : <Chip tone="muted">Not yet</Chip>}
+                    <span className="font-mono text-xs text-slate">{a.point ?? a.code}</span>
+                  </div>
+                </div>
+                {a.status !== "in" && (
+                  <button onClick={() => go(a)} disabled={busy === a.code}
+                    className="h-11 shrink-0 rounded-lg bg-cobalt px-3 text-[13px] font-bold text-[var(--on-cobalt)] disabled:opacity-60">
+                    {busy === a.code ? "…" : "Check in"}
+                  </button>
+                )}
+              </li>
+            ))}
+          </ul>
+          <table className="hidden w-full text-left text-sm sm:table">
             <thead className="sticky top-0 bg-card text-xs uppercase tracking-wide text-slate">
               <tr className="border-b border-line">
                 <th className="px-4 py-2 font-bold">Name</th>{hasTeam && <th className="px-2 py-2 font-bold">Team</th>}
@@ -95,6 +117,7 @@ export function Participants({ attendees, onCheckIn, sample }: {
               ))}
             </tbody>
           </table>
+          </>
         )}
       </div>
     </Pane>

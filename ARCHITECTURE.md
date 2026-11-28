@@ -137,7 +137,7 @@ Auth for the hackathon: organizer password and staff PIN in `.env` (session cook
 | FR-H2 | Attendee list never exposed on public pages or through the agent | M |
 | FR-H3 | Every action the agent asks for is checked by the server, not trusted | M |
 | FR-H4 | No audio recordings stored; only text of interactions | M |
-| FR-H5 | Camera frames are decoded and thrown away, never stored | M |
+| FR-H5 | Camera frames are never written to disk. The last scan photo is kept in memory only, for 10 minutes, visible only to logged-in organizers as check-in proof, then deleted | M |
 | FR-H6 | No face recognition, no biometric data | M |
 
 ### I. Organizer chat (announcements and live updates)
@@ -534,7 +534,7 @@ Each step: what we show, then its build status. Status is updated as we build.
 **7. Privacy (one final slide)** (FR-H1–H6)
 - QR contains a random code, not a name.
 - Server validates every action.
-- Camera images are not stored.
+- Camera photos are never saved to disk: photos are kept 10 minutes in memory for staff only, as proof of check-in, then deleted.
 
 **Vision slide (after the demo):** a network of reception points, lost-and-found across points. Clearly marked "next".
 

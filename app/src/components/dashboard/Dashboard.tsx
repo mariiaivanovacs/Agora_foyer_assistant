@@ -10,6 +10,7 @@ import { Participants } from "./participants";
 import { HelpRequests } from "./help";
 import { Announcements } from "./announcements";
 import { Analytics } from "./analytics";
+import { IconChart, IconPeople, IconPoint } from "./icons";
 
 export type Source = "live" | "sample" | "offline";
 
@@ -28,6 +29,7 @@ export default function Dashboard({ demo }: { demo?: string }) {
   const [endedAnn, setEndedAnn] = useState<Set<number>>(new Set());
   const [manualIn, setManualIn] = useState<Record<string, string>>({});
   const hadLive = useRef(false);
+  const inFlight = useRef(false);
   const [tab, setTab] = useState<Tab>("live");
 
   const load = useCallback(async () => {
@@ -38,6 +40,8 @@ export default function Dashboard({ demo }: { demo?: string }) {
       setLastOk(Date.now());
       return;
     }
+    if (inFlight.current) return; // a slow answer must not be overtaken by an older one
+    inFlight.current = true;
     try {
       const res = await fetch("/api/dashboard", { cache: "no-store" });
       if (res.status === 401) {
@@ -83,6 +87,8 @@ export default function Dashboard({ demo }: { demo?: string }) {
       } else {
         setSource("offline");
       }
+    } finally {
+      inFlight.current = false;
     }
   }, [demo, router]);
 
@@ -139,11 +145,17 @@ export default function Dashboard({ demo }: { demo?: string }) {
   if (!view) {
     return (
       <div className="min-h-screen bg-paper">
-        <Header event="Loading…" status="Connecting" tone="idle" />
-        <p className="p-6 text-slate">Loading the dashboard…</p>
+        <Header event="Foyer" status={source === "offline" ? "Offline" : "Connecting"} tone={source === "offline" ? "down" : "idle"} />
+        <p className="p-6 text-slate" role="status">
+          {source === "offline" ? "Can't reach the server. Retrying every 2 seconds…" : "Loading the dashboard…"}
+        </p>
       </div>
     );
   }
+
+  // "Registration is live": doors open (event running), people still arriving, and data is fresh.
+  const evStart = new Date(view.event.startsAt).getTime(), evEnd = new Date(view.event.endsAt).getTime();
+  const regLive = source !== "offline" && now >= evStart && now <= evEnd && view.totals.checkedIn < view.totals.registered;
 
   const secs = lastOk ? Math.max(0, Math.round((now - lastOk) / 1000)) : 0;
   const status =
@@ -151,10 +163,10 @@ export default function Dashboard({ demo }: { demo?: string }) {
     : source === "sample" ? (demo ? "Demo data" : "Sample data · backend not reachable")
     : `Live · updated ${secs} s ago`;
 
-  const tabs: { id: Tab; label: string; badge?: number }[] = [
-    { id: "live", label: "Live", badge: view.openCases.length },
-    { id: "people", label: `Participants · ${view.attendees.length}` },
-    { id: "analytics", label: "Analytics" },
+  const tabs: { id: Tab; label: string; short: string; badge?: number }[] = [
+    { id: "live", label: "Live", short: "Live", badge: view.openCases.length },
+    { id: "people", label: `Participants · ${view.attendees.length}`, short: "Participants" },
+    { id: "analytics", label: "Analytics", short: "Analytics" },
   ];
 
   // Laptop and up: the page fits the screen and each pane scrolls inside. Phone: normal scrolling page.
@@ -166,9 +178,10 @@ export default function Dashboard({ demo }: { demo?: string }) {
           Can&apos;t reach the server. The numbers below may be out of date; retrying every 2 seconds.
         </div>
       )}
-      <main className="mx-auto flex w-full max-w-[1480px] flex-1 flex-col gap-3 px-4 py-3 sm:px-6 lg:min-h-0">
-        <Tiles totals={view.totals} onHelp={() => setTab("live")} />
-        <div role="tablist" aria-label="Dashboard views" className="flex gap-1 overflow-x-auto border-b border-line">
+      <main className="mx-auto flex w-full max-w-[1480px] flex-1 flex-col gap-3 px-3 pb-24 pt-3 sm:px-6 lg:min-h-0 lg:pb-3">
+        <Tiles totals={view.totals} onHelp={() => setTab("live")} live={regLive} />
+        {/* Laptop: tabs on top. Phone/tablet: the same tabs as a fixed bar at the bottom (see <nav> below). */}
+        <div role="tablist" aria-label="Dashboard views" className="hidden gap-1 border-b border-line lg:flex">
           {tabs.map((t) => (
             <button key={t.id} role="tab" id={`tab-${t.id}`} aria-selected={tab === t.id} aria-controls={`panel-${t.id}`}
               onClick={() => setTab(t.id)}
@@ -184,7 +197,7 @@ export default function Dashboard({ demo }: { demo?: string }) {
           {tab === "live" && (
             <div className="grid gap-3 lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
               <div className="flex min-w-0 flex-col gap-3 lg:min-h-0">
-                <Venue zones={view.zones ?? []} notYet={view.totals.registered - view.totals.checkedIn} sample={sampleFields.includes("zones")} />
+                <Venue zones={view.zones ?? []} notYet={view.totals.registered - view.totals.checkedIn} sample={sampleFields.includes("zones")} live={regLive} />
                 <LastScans scans={view.scans ?? []} sample={sampleFields.includes("scans")} fill />
               </div>
               <div className="flex min-w-0 flex-col gap-3 lg:min-h-0">
@@ -201,6 +214,22 @@ export default function Dashboard({ demo }: { demo?: string }) {
           {tab === "people" && <Participants attendees={view.attendees} onCheckIn={checkIn} sample={sampleFields.includes("attendees")} />}
           {tab === "analytics" && <Analytics data={view} now={now} />}
         </div>
+        <nav role="tablist" aria-label="Dashboard views" className="fixed inset-x-0 bottom-0 z-40 flex border-t border-line bg-card pb-[env(safe-area-inset-bottom)] lg:hidden">
+          {tabs.map((t) => (
+            <button key={t.id} role="tab" aria-selected={tab === t.id} aria-controls={`panel-${t.id}`}
+              onClick={() => { setTab(t.id); window.scrollTo({ top: 0 }); }}
+              className={`relative flex h-16 flex-1 flex-col items-center justify-center gap-1 text-[12px] font-bold ${tab === t.id ? "text-cobalt" : "text-slate"}`}>
+              {tab === t.id && <span className="absolute inset-x-6 top-0 h-[3px] rounded-b bg-cobalt" aria-hidden />}
+              <span className="relative">
+                {t.id === "live" ? <IconPoint size={22} /> : t.id === "people" ? <IconPeople size={22} /> : <IconChart size={22} />}
+                {!!t.badge && (
+                  <span className="absolute -right-3 -top-1.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-signal px-1 text-[11px] text-[#141821]" aria-label={`${t.badge} asking for help`}>{t.badge}</span>
+                )}
+              </span>
+              {t.short}
+            </button>
+          ))}
+        </nav>
         <footer className="text-center font-mono text-xs text-slate lg:hidden">
           foyer · {view.byPoint.length} reception points · {ago(view.event.startsAt, now)} since doors opened
         </footer>

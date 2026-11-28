@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foyer slides</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root { --cobalt:#2443D6; --signal:#FFC23D; --ink:#141821; --paper:#F5F6F2; --card:#FFFFFF; --slate:#5A6372; --line:#DCE0E6; --ok:#1F8A5B; --warn:#B7791F; --violet:#7B6FD6; --lav:#EFEBFD; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:#d9dbe2; }
+  .slide { width:1920px; height:1080px; position:relative; overflow:hidden; background:var(--paper); color:var(--ink);
+           font-family:'Atkinson Hyperlegible', sans-serif; margin:0 auto 40px; }
+  body.one .slide { margin:0; } body.one .slide:not(.show) { display:none; } body.one { background:var(--paper); }
+  .brand { position:absolute; left:96px; top:64px; display:flex; align-items:center; gap:14px; font-family:'Bricolage Grotesque'; font-weight:800; font-size:40px; letter-spacing:-1px; }
+  .pageno { position:absolute; right:96px; top:66px; display:flex; align-items:center; gap:18px; font-family:'JetBrains Mono'; font-size:21px; color:var(--slate); }
+  .team { display:inline-flex; align-items:center; gap:10px; background:var(--lav); color:#3E338F; border-radius:999px; padding:9px 18px; font-family:'Atkinson Hyperlegible'; font-size:22px; }
+  .team b { color:#2A1F7A; }
+  .team i { width:10px; height:10px; border-radius:50%; background:var(--signal); display:inline-block; }
+  .kicker { display:inline-flex; align-items:center; gap:12px; font-family:'JetBrains Mono'; font-size:24px; color:var(--violet); letter-spacing:2px; text-transform:uppercase; }
+  .kicker::before { content:''; width:12px; height:12px; border-radius:50%; background:var(--signal); }
+  h1 { font-family:'Bricolage Grotesque'; font-weight:800; font-size:82px; line-height:1.0; letter-spacing:-3px; margin:18px 0 0; }
+  h1 em { font-style:normal; color:var(--cobalt); background:linear-gradient(180deg, transparent 62%, #FFD873 62%, #FFD873 92%, transparent 92%); padding:0 6px; margin:0 -6px; }
+  .dot { display:inline-block; width:18px; height:18px; border-radius:50%; background:var(--signal); }
+
+  /* ---------- Slide 1: problem ---------- */
+  .p-left { position:absolute; left:96px; top:170px; width:820px; }
+  .pains { margin-top:40px; display:grid; gap:16px; }
+  .pain { display:flex; gap:22px; align-items:flex-start; background:var(--card); border:1.5px solid var(--line); border-radius:22px; padding:18px 26px; }
+  .pain .ic { flex:0 0 76px; height:76px; border-radius:20px; background:var(--lav); display:flex; align-items:center; justify-content:center; }
+  .pain b { display:block; font-size:31px; line-height:1.15; }
+  .pain span { display:block; font-size:23px; color:var(--slate); margin-top:4px; line-height:1.3; }
+  .p-photo { position:absolute; right:96px; top:150px; width:860px; height:760px; border-radius:36px; overflow:hidden; background:#ccc; }
+  .p-photo img { width:100%; height:100%; object-fit:cover; display:block; }
+  .p-photo .shade { position:absolute; inset:0; background:linear-gradient(180deg, rgba(20,24,33,0) 50%, rgba(20,24,33,.72) 100%); }
+  .p-photo .cap { position:absolute; left:36px; bottom:34px; right:36px; color:#fff; }
+  .p-photo .cap .chip { display:inline-flex; align-items:center; gap:10px; background:var(--signal); color:#141821; border:0;
+                        padding:8px 18px; border-radius:999px; font-family:'JetBrains Mono'; font-size:22px; }
+  .p-photo .cap .chip i { width:12px; height:12px; border-radius:50%; background:#141821; display:inline-block; }
+  .p-photo .cap p { margin:16px 0 0; font-size:34px; font-weight:700; line-height:1.2; }
+  .p-mini { position:absolute; right:820px; top:760px; width:300px; height:210px; border-radius:24px; overflow:hidden; border:8px solid var(--paper); box-shadow:0 20px 50px rgba(20,24,33,.18); }
+  .p-mini img { width:100%; height:100%; object-fit:cover; }
+  .bottomline { position:absolute; left:96px; right:96px; bottom:50px; display:flex; align-items:center; gap:18px; font-size:30px; color:var(--slate); }
+  .bottomline b { color:var(--ink); background:linear-gradient(180deg, transparent 60%, #FFD873 60%, #FFD873 95%, transparent 95%); padding:0 4px; }
+
+  /* ---------- Slide 2: top 5 functions ---------- */
+  .f-head { position:absolute; left:96px; top:160px; width:1760px; }
+  .f-device { position:absolute; left:96px; top:372px; width:520px; height:560px; border-radius:32px; overflow:hidden; background:#fff; border:1.5px solid var(--line); }
+  .f-device img { width:100%; height:100%; object-fit:cover; object-position:42% 62%; display:block; transform:scale(1.55); transform-origin:38% 62%; }
+  .f-device img.lobby { transform:none; object-position:60% 40%; }
+  .f-device .lbl { position:absolute; left:18px; bottom:18px; right:18px; background:rgba(255,255,255,.95); border-radius:16px; padding:12px 18px; font-size:21px; line-height:1.3; }
+  .f-device .lbl b { display:block; font-size:25px; }
+  .f-list { position:absolute; left:660px; top:372px; width:1164px; display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .f { background:var(--card); border:1.5px solid var(--line); border-radius:24px; padding:24px 26px; display:flex; gap:24px; min-height:166px; align-items:flex-start; }
+  .f.wide { grid-column:1 / -1; min-height:auto; background:linear-gradient(100deg,#fff 0%,#fff 60%,#FFF6DD 100%); }
+  .f .ic { flex:0 0 96px; height:96px; border-radius:24px; background:var(--lav); display:flex; align-items:center; justify-content:center; position:relative; }
+  .f .ic .n { position:absolute; top:-10px; left:-10px; width:36px; height:36px; border-radius:50%; background:var(--signal); color:#141821; font-family:'Bricolage Grotesque'; font-weight:800; font-size:20px; display:flex; align-items:center; justify-content:center; border:3px solid #fff; }
+  .f h3 { margin:4px 0 0; font-family:'Bricolage Grotesque'; font-weight:800; font-size:34px; letter-spacing:-.5px; line-height:1.05; }
+  .f p { margin:8px 0 0; font-size:23px; line-height:1.32; color:var(--slate); }
+  .f .tag { display:inline-flex; align-items:center; gap:8px; margin-top:12px; font-family:'JetBrains Mono'; font-size:19px; color:var(--ink); background:#F3F4F8; border-radius:999px; padding:6px 14px; }
+  .f .tag i { width:10px; height:10px; border-radius:50%; background:var(--ok); display:inline-block; }
+  .uses { position:absolute; left:660px; right:96px; bottom:56px; display:flex; align-items:center; gap:18px; }
+  .uses .t { font-family:'JetBrains Mono'; font-size:20px; color:var(--violet); letter-spacing:1.5px; text-transform:uppercase; white-space:nowrap; }
+  .use { flex:1; height:104px; border-radius:18px; overflow:hidden; position:relative; }
+  .use img { width:100%; height:100%; object-fit:cover; display:block; }
+  .use span { position:absolute; left:12px; bottom:10px; color:#fff; font-weight:700; font-size:21px; text-shadow:0 1px 6px rgba(0,0,0,.55); }
+  .use::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,.55)); }
+  .use span { z-index:1; }
+
+  /* ---------- Slide 3: just ask ---------- */
+  .a-head { position:absolute; left:96px; top:160px; width:1700px; }
+  .a-dev { position:absolute; left:96px; top:350px; width:600px; height:600px; border-radius:36px; background:var(--lav); }
+  .a-dev svg { position:absolute; inset:0; }
+  .a-list { position:absolute; left:744px; top:350px; width:1080px; display:grid; gap:18px; }
+  .qa { display:grid; grid-template-columns:84px 1fr 1fr; gap:18px; align-items:center; }
+  .qa .ic { width:84px; height:84px; border-radius:22px; background:var(--lav); display:flex; align-items:center; justify-content:center; }
+  .q { justify-self:start; background:#E9E5FB; color:#2A1F7A; border-radius:24px 24px 24px 6px; padding:18px 24px; font-size:27px; font-weight:700; line-height:1.25; }
+  .ans { background:#fff; border:1.5px solid var(--line); border-radius:24px 24px 6px 24px; padding:16px 22px; font-size:24px; line-height:1.3; color:var(--ink); }
+  .ans .by { display:flex; align-items:center; gap:8px; font-family:'JetBrains Mono'; font-size:17px; color:var(--slate); margin-bottom:4px; }
+  .ans .by i { width:10px; height:10px; border-radius:50%; background:var(--signal); display:inline-block; }
+  .ans.human { border:2px solid var(--signal); background:#FFF8E6; }
+  .ans.human .by { color:#8A5A00; }
+  .a-foot { position:absolute; left:96px; right:96px; bottom:50px; display:flex; align-items:center; gap:16px; flex-wrap:nowrap; }
+  .pill { display:inline-flex; align-items:center; gap:10px; background:#fff; border:1.5px solid var(--line); border-radius:999px; padding:10px 20px; font-size:23px; color:var(--slate); white-space:nowrap; }
+  .pill svg { flex:0 0 auto; }
+  .pill.agora { background:var(--ink); color:#fff; border-color:var(--ink); margin-left:auto; }
+  .pill.agora b { color:var(--signal); }
+
+  /* ---------- Slide 0: title ---------- */
+  #s0 { background:radial-gradient(1100px 760px at 78% 52%, #EAE4FC 0%, #F3F1FA 55%, #F5F6F2 100%); }
+  .t-left { position:absolute; left:120px; top:250px; width:960px; }
+  .t-word { display:flex; align-items:center; gap:30px; font-family:'Bricolage Grotesque'; font-weight:800; font-size:210px; letter-spacing:-9px; line-height:.9; color:var(--ink); }
+  .t-tag { font-family:'Bricolage Grotesque'; font-weight:800; font-size:66px; letter-spacing:-2px; line-height:1.05; margin-top:40px; }
+  .t-tag em { font-style:normal; color:var(--cobalt); background:linear-gradient(180deg, transparent 60%, #FFD873 60%, #FFD873 92%, transparent 92%); padding:0 6px; margin:0 -6px; }
+  .t-sub { font-size:32px; color:var(--slate); margin-top:26px; line-height:1.35; }
+  .t-chips { display:flex; gap:14px; margin-top:44px; flex-wrap:wrap; }
+  .t-chip { display:inline-flex; align-items:center; gap:10px; padding:12px 22px; border-radius:999px; font-size:24px; background:#fff; border:1.5px solid var(--line); color:var(--ink); }
+  .t-chip i { width:12px; height:12px; border-radius:50%; display:inline-block; }
+  .t-photo { position:absolute; right:110px; top:150px; width:640px; height:780px; border-radius:44px; overflow:hidden; box-shadow:0 40px 90px rgba(42,33,90,.22); border:10px solid #fff; }
+  .t-photo img { width:100%; height:100%; object-fit:cover; object-position:45% 60%; transform:scale(1.3); transform-origin:42% 62%; display:block; }
+  .t-badge { position:absolute; right:640px; top:760px; background:var(--signal); color:#141821; font-family:'JetBrains Mono'; font-size:22px; padding:12px 20px; border-radius:16px; box-shadow:0 14px 30px rgba(0,0,0,.12); transform:rotate(-4deg); }
+  .t-foot { position:absolute; left:120px; right:120px; bottom:60px; display:flex; align-items:center; justify-content:space-between; font-size:24px; color:var(--slate); }
+  .t-foot .team { font-size:24px; }
+
+  /* ---------- Appendix A: architecture ---------- */
+  .ar-col { position:absolute; border-radius:28px; }
+  .ar-col.ev { left:96px; top:330px; width:470px; height:620px; }
+  .ar-col.ag { left:650px; top:330px; width:520px; height:620px; background:#ECEFFD; border:1.5px solid #C9D2FA; }
+  .ar-col.sv { left:1254px; top:330px; width:570px; height:620px; background:#F2EFFD; border:1.5px solid #D9D2F8; }
+  .ar-lab { position:absolute; font-family:'JetBrains Mono'; font-size:20px; letter-spacing:1.5px; text-transform:uppercase; }
+  .bx { position:absolute; background:#fff; border:1.5px solid var(--line); border-radius:20px; padding:16px 20px; }
+  .bx h3 { margin:0; display:flex; align-items:center; gap:12px; font-family:'Bricolage Grotesque'; font-weight:800; font-size:28px; letter-spacing:-.3px; }
+  .bx p { margin:6px 0 0; font-size:19px; line-height:1.3; color:var(--slate); }
+  .bx .pl { display:inline-block; margin:8px 6px 0 0; padding:3px 11px; border-radius:999px; background:#F3F4F8; font-family:'JetBrains Mono'; font-size:15px; color:var(--ink); }
+  .bx .pl.y { background:#FFF1C9; } .bx .pl.v { background:#E9E5FB; color:#2A1F7A; }
+  .bx.key { border:2.5px solid var(--cobalt); }
+  .lane { position:absolute; font-family:'JetBrains Mono'; font-size:17px; color:#4A4F63; background:var(--paper); padding:2px 10px; border-radius:6px; }
+  .lane.in { background:#ECEFFD; } .lane.sv { background:#F2EFFD; }
+  svg.arw { position:absolute; left:0; top:0; pointer-events:none; }
+  .ar-foot { position:absolute; left:96px; right:96px; bottom:38px; display:flex; gap:14px; align-items:center; font-size:23px; color:var(--slate); }
+
+  /* ---------- Appendix B: tech stack ---------- */
+  .ts-grid { position:absolute; left:96px; right:96px; top:330px; display:grid; grid-template-columns:repeat(3, 1fr); gap:22px; }
+  .tsc { background:#fff; border:1.5px solid var(--line); border-radius:24px; padding:24px 26px; min-height:292px; }
+  .tsc .hd { display:flex; align-items:center; gap:14px; margin-bottom:14px; }
+  .tsc .hd .ic { width:58px; height:58px; border-radius:16px; background:var(--lav); display:flex; align-items:center; justify-content:center; }
+  .tsc h3 { margin:0; font-family:'Bricolage Grotesque'; font-weight:800; font-size:31px; letter-spacing:-.4px; }
+  .tsc ul { margin:0; padding:0; list-style:none; display:grid; gap:9px; }
+  .tsc li { font-size:21px; line-height:1.3; color:#2b3040; padding-left:22px; position:relative; }
+  .tsc li::before { content:''; position:absolute; left:0; top:10px; width:9px; height:9px; border-radius:50%; background:var(--violet); }
+  .tsc li b { color:var(--ink); }
+  .tsc.agora { border:2.5px solid var(--cobalt); }
+  .tsc.agora li::before { background:var(--signal); }
+
+  /* ---------- Thank you ---------- */
+  #s9 { background:radial-gradient(1000px 760px at 72% 50%, #EAE4FC 0%, #F3F1FA 55%, #F5F6F2 100%); }
+  .ty-left { position:absolute; left:120px; top:240px; width:980px; }
+  .ty-big { font-family:'Bricolage Grotesque'; font-weight:800; font-size:190px; letter-spacing:-8px; line-height:.92; }
+  .ty-big em { font-style:normal; color:var(--cobalt); }
+  .ty-sub { font-family:'Bricolage Grotesque'; font-weight:800; font-size:56px; letter-spacing:-1.5px; margin-top:34px; }
+  .ty-sub em { font-style:normal; color:var(--cobalt); background:linear-gradient(180deg, transparent 60%, #FFD873 60%, #FFD873 92%, transparent 92%); padding:0 6px; margin:0 -6px; }
+  .ty-q { margin-top:40px; display:inline-flex; align-items:center; gap:14px; background:var(--ink); color:#fff; border-radius:999px; padding:16px 30px; font-size:30px; }
+  .ty-q i { width:14px; height:14px; border-radius:50%; background:var(--signal); display:inline-block; }
+  .ty-photo { position:absolute; right:110px; top:170px; width:600px; height:740px; border-radius:44px; overflow:hidden; border:10px solid #fff; box-shadow:0 40px 90px rgba(42,33,90,.22); }
+  .ty-photo img { width:100%; height:100%; object-fit:cover; object-position:62% 45%; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-queue" viewBox="0 0 64 64">
+      <circle cx="48" cy="18" r="7" fill="#B9AEF0"/><path d="M37 44c0-7 5-12 11-12s11 5 11 12v6H37z" fill="#B9AEF0"/>
+      <circle cx="32" cy="16" r="8" fill="#7B6FD6"/><path d="M19 46c0-8 6-14 13-14s13 6 13 14v8H19z" fill="#7B6FD6"/>
+      <circle cx="16" cy="18" r="8.5" fill="#2443D6"/><path d="M3 50c0-8.5 5.8-15 13-15s13 6.5 13 15v8H3z" fill="#2443D6"/>
+      <circle cx="16" cy="18" r="3.2" fill="#FFC23D"/>
+    </symbol>
+    <symbol id="i-questions" viewBox="0 0 64 64">
+      <path d="M6 12a8 8 0 0 1 8-8h24a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H20l-9 8v-8.6A8 8 0 0 1 6 26z" fill="#2443D6"/>
+      <text x="26" y="27" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="21" fill="#fff">?</text>
+      <path d="M24 34a7 7 0 0 1 7-7h20a7 7 0 0 1 7 7v12a7 7 0 0 1-7 7v8l-9-8H31a7 7 0 0 1-7-7z" fill="#FFC23D"/>
+      <text x="41" y="48" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="19" fill="#141821">?</text>
+    </symbol>
+    <symbol id="i-tired" viewBox="0 0 64 64">
+      <circle cx="26" cy="20" r="10" fill="#2443D6"/>
+      <path d="M8 58c0-11 8-19 18-19s18 8 18 19z" fill="#2443D6"/>
+      <circle cx="47" cy="22" r="13" fill="#FFC23D"/>
+      <path d="M47 14v8l5 4" stroke="#141821" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="54" cy="48" r="4" fill="#7B6FD6"/><circle cx="58" cy="38" r="2.6" fill="#B9AEF0"/>
+    </symbol>
+    <symbol id="i-qr" viewBox="0 0 64 64">
+      <rect x="6" y="6" width="20" height="20" rx="5" fill="#2443D6"/><rect x="12" y="12" width="8" height="8" rx="2" fill="#fff"/>
+      <rect x="38" y="6" width="20" height="20" rx="5" fill="#2443D6"/><rect x="44" y="12" width="8" height="8" rx="2" fill="#fff"/>
+      <rect x="6" y="38" width="20" height="20" rx="5" fill="#2443D6"/><rect x="12" y="44" width="8" height="8" rx="2" fill="#fff"/>
+      <rect x="38" y="38" width="8" height="8" rx="2" fill="#7B6FD6"/><rect x="50" y="38" width="8" height="8" rx="2" fill="#2443D6"/>
+      <rect x="38" y="50" width="8" height="8" rx="2" fill="#2443D6"/><rect x="50" y="50" width="8" height="8" rx="2" fill="#FFC23D"/>
+      <rect x="1" y="29.5" width="62" height="5" rx="2.5" fill="#FFC23D"/>
+    </symbol>
+    <symbol id="i-mic" viewBox="0 0 64 64">
+      <rect x="23" y="5" width="18" height="34" rx="9" fill="#2443D6"/>
+      <rect x="27" y="11" width="4" height="12" rx="2" fill="#fff" opacity=".55"/>
+      <path d="M15 30a17 17 0 0 0 34 0" stroke="#2443D6" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+      <path d="M32 47v9M23 58h18" stroke="#2443D6" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M8 16a17 17 0 0 0 0 20" stroke="#FFC23D" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+      <path d="M56 16a17 17 0 0 1 0 20" stroke="#FFC23D" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-lang" viewBox="0 0 64 64">
+      <path d="M4 12a7 7 0 0 1 7-7h26a7 7 0 0 1 7 7v16a7 7 0 0 1-7 7H18l-8 7v-7.4A7 7 0 0 1 4 28z" fill="#7B6FD6"/>
+      <text x="24" y="27" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#fff">EN</text>
+      <path d="M20 34a7 7 0 0 1 7-7h26a7 7 0 0 1 7 7v16a7 7 0 0 1-7 7v7l-8-7H27a7 7 0 0 1-7-7z" fill="#FFC23D"/>
+      <text x="40" y="49" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#141821">MS</text>
+    </symbol>
+    <symbol id="i-human" viewBox="0 0 64 64">
+      <circle cx="24" cy="20" r="11" fill="#2443D6"/>
+      <path d="M4 60c0-12 9-21 20-21s20 9 20 21z" fill="#2443D6"/>
+      <path d="M13 19a11 11 0 0 1 22 0" stroke="#7B6FD6" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <rect x="9" y="17" width="5" height="9" rx="2.5" fill="#7B6FD6"/>
+      <path d="M38 6h20a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5h-8l-6 6v-6h-6a5 5 0 0 1-5-5V11a5 5 0 0 1 5-5z" fill="#FFC23D"/>
+      <rect x="46" y="10" width="4" height="9" rx="2" fill="#141821"/><circle cx="48" cy="23" r="2.2" fill="#141821"/>
+    </symbol>
+    <symbol id="i-dash" viewBox="0 0 64 64">
+      <rect x="3" y="7" width="58" height="48" rx="7" fill="#fff" stroke="#2443D6" stroke-width="4"/>
+      <path d="M3 18h58" stroke="#2443D6" stroke-width="4"/>
+      <circle cx="10" cy="12.5" r="1.8" fill="#2443D6"/><circle cx="16" cy="12.5" r="1.8" fill="#2443D6"/>
+      <rect x="11" y="36" width="7" height="13" rx="2" fill="#B9AEF0"/>
+      <rect x="22" y="29" width="7" height="20" rx="2" fill="#7B6FD6"/>
+      <rect x="33" y="24" width="7" height="25" rx="2" fill="#2443D6"/>
+      <rect x="44" y="31" width="7" height="18" rx="2" fill="#FFC23D"/>
+      <path d="M12 30l10-6 11-3 11 4 8-6" stroke="#FFC23D" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 64 64">
+      <path d="M32 4c-11 0-20 8.6-20 19.6C12 38 32 60 32 60s20-22 20-36.4C52 12.6 43 4 32 4z" fill="#2443D6"/>
+      <circle cx="32" cy="23" r="8" fill="#FFC23D"/>
+      <ellipse cx="32" cy="60" rx="14" ry="3" fill="#B9AEF0"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="27" fill="#2443D6"/>
+      <circle cx="32" cy="32" r="20" fill="#fff"/>
+      <path d="M32 18v14l9 6" stroke="#141821" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="32" cy="32" r="3.5" fill="#FFC23D"/>
+      <path d="M45 13a27 27 0 0 1 6 6" stroke="#FFC23D" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-wifi" viewBox="0 0 64 64">
+      <path d="M6 24a37 37 0 0 1 52 0" stroke="#B9AEF0" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M14 33a26 26 0 0 1 36 0" stroke="#7B6FD6" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M22 42a14 14 0 0 1 20 0" stroke="#2443D6" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <circle cx="32" cy="51" r="5.5" fill="#FFC23D"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ===================== SLIDE: TITLE ===================== -->
+<section class="slide" id="s0">
+  <div class="t-left">
+    <div class="t-word"><svg width="190" height="190" viewBox="0 0 64 64"><path fill-rule="evenodd" fill="#2443D6" d="M8 60V30A24 24 0 0 1 56 30V50L62 60Z M20 60V32A12 12 0 0 1 44 32V60Z"/><circle cx="32" cy="41" r="5" fill="#FFC23D"/></svg>foyer</div>
+    <div class="t-tag">Set up a <em>front desk</em> anywhere.</div>
+    <div class="t-sub">A portable AI reception for events: QR check-in, a voice assistant in any language, and a live dashboard for organizers.</div>
+    <div class="t-chips">
+      <span class="t-chip"><i style="background:#2443D6"></i>Physical AI</span>
+      <span class="t-chip"><i style="background:#7B6FD6"></i>Conversational AI</span>
+      <span class="t-chip"><i style="background:#FFC23D"></i>Runs on real hardware</span>
+    </div>
+  </div>
+  <div class="t-photo"><img src="device_real.jpg" alt="Foyer running on the ESP-Mosaico device"></div>
+  <div class="t-badge">● live on ESP-Mosaico</div>
+  <div class="t-foot">
+    <span class="team"><i></i>Team <b>PandaBear</b> · Mariia &amp; G-Den</span>
+    <span>Physical AI Hackathon Malaysia · powered by <b style="color:var(--ink)">Agora</b></span>
+  </div>
+</section>
+
+<!-- ===================== SLIDE: PROBLEM ===================== -->
+<section class="slide" id="s1">
+  <div class="brand"><svg width="44" height="44" viewBox="0 0 64 64"><path fill-rule="evenodd" fill="#2443D6" d="M8 60V30A24 24 0 0 1 56 30V50L62 60Z M20 60V32A12 12 0 0 1 44 32V60Z"/><circle cx="32" cy="41" r="5" fill="#FFC23D"/></svg>foyer</div>
+  <div class="pageno"><span class="team"><i></i>Team <b>PandaBear</b> · Mariia &amp; G-Den</span><span>02 / The problem</span></div>
+
+  <div class="p-left">
+    <div class="kicker">The problem</div>
+    <h1>Every event has a <em>front desk</em> problem.</h1>
+    <div class="pains">
+      <div class="pain">
+        <div class="ic"><svg width="50" height="50"><use href="#i-queue"/></svg></div>
+        <div><b>Queues at the door</b><span>Everyone arrives at once. Check-in is slow and manual.</span></div>
+      </div>
+      <div class="pain">
+        <div class="ic"><svg width="50" height="50"><use href="#i-questions"/></svg></div>
+        <div><b>The same questions, all day</b><span>“Where's the workshop?” “When is lunch?” “Wi-Fi?”</span></div>
+      </div>
+      <div class="pain">
+        <div class="ic"><svg width="50" height="50"><use href="#i-tired"/></svg></div>
+        <div><b>Volunteers stretched thin</b><span>Real problems get lost. Temporary venues have no desk at all.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="p-photo">
+    <img src="https://images.unsplash.com/photo-1722803921446-70be3842871e?w=1720&q=80&auto=format&fit=crop" alt="Attendees arriving through the entrance gates of an event" style="transform:scale(1.45);transform-origin:50% 92%">
+    <div class="shade"></div>
+    <div class="cap">
+      <span class="chip"><i></i>Doors open · 09:00</span>
+      <p>And organizers can't see who arrived or what's going wrong until it's too late.</p>
+    </div>
+  </div>
+
+  <div class="bottomline"><span class="dot"></span><span>Conferences · hackathons · expos · campus events: <b>the front desk doesn't scale.</b></span></div>
+</section>
+
+<!-- ===================== SLIDE: TOP 5 FUNCTIONS ===================== -->
+<section class="slide" id="s2">
+  <div class="brand"><svg width="44" height="44" viewBox="0 0 64 64"><path fill-rule="evenodd" fill="#2443D6" d="M8 60V30A24 24 0 0 1 56 30V50L62 60Z M20 60V32A12 12 0 0 1 44 32V60Z"/><circle cx="32" cy="41" r="5" fill="#FFC23D"/></svg>foyer</div>
+  <div class="pageno"><span class="team"><i></i>Team <b>PandaBear</b> · Mariia &amp; G-Den</span><span>03 / What it does</span></div>
+
+  <div class="f-head">
+    <div class="kicker">What Foyer does</div>
+    <h1>An AI front desk on <em>any device</em>.</h1>
+  </div>
+
+  <div class="f-device">
+    <img class="lobby" src="device_lobby.png" alt="Foyer device on a hotel lobby reception desk">
+    <div class="lbl"><b>Fits any front desk</b>ESP-Mosaico camera + screen, plus any phone, tablet or laptop.</div>
+  </div>
+
+  <div class="f-list">
+    <div class="f"><div class="ic"><span class="n">1</span><svg width="62" height="62"><use href="#i-qr"/></svg></div><div><h3>QR check-in</h3><p>Show your badge to the camera. Checked in in a second, never twice.</p></div></div>
+    <div class="f"><div class="ic"><span class="n">2</span><svg width="62" height="62"><use href="#i-mic"/></svg></div><div><h3>Voice assistant</h3><p>Schedule, rooms, Wi-Fi: answered only from the event's own data.</p></div></div>
+    <div class="f"><div class="ic"><span class="n">3</span><svg width="62" height="62"><use href="#i-lang"/></svg></div><div><h3>Any language</h3><p>Ask in Bahasa Melayu, get the answer in Bahasa Melayu.</p></div></div>
+    <div class="f"><div class="ic"><span class="n">4</span><svg width="62" height="62"><use href="#i-human"/></svg></div><div><h3>Hands off to a human</h3><p>Can't help? It opens a request and staff see it instantly.</p></div></div>
+    <div class="f wide"><div class="ic"><span class="n">5</span><svg width="62" height="62"><use href="#i-dash"/></svg></div><div><h3>Live dashboard + organizer chat</h3><p>Arrivals, top questions and open cases in real time. “Lunch is moved to 13:45”, and every desk knows.</p></div></div>
+  </div>
+
+  <div class="uses">
+    <div class="t">Works at</div>
+    <div class="use"><img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?w=520&q=75&auto=format&fit=crop" alt=""><span>Conferences</span></div>
+    <div class="use"><img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=520&q=75&auto=format&fit=crop" alt=""><span>Hackathons</span></div>
+    <div class="use"><img src="https://images.unsplash.com/photo-1632383380175-812d44ec112b?w=520&q=75&auto=format&fit=crop" alt=""><span>Expos</span></div>
+    <div class="use"><img src="https://images.unsplash.com/photo-1652305500057-0fcb348b62aa?w=520&q=75&auto=format&fit=crop" alt=""><span>Campus events</span></div>
+  </div>
+</section>
+
+<!-- ===================== SLIDE: JUST ASK ===================== -->
+<section class="slide" id="s3">
+  <div class="brand"><svg width="44" height="44" viewBox="0 0 64 64"><path fill-rule="evenodd" fill="#2443D6" d="M8 60V30A24 24 0 0 1 56 30V50L62 60Z M20 60V32A12 12 0 0 1 44 32V60Z"/><circle cx="32" cy="41" r="5" fill="#FFC23D"/></svg>foyer</div>
+  <div class="pageno"><span class="team"><i></i>Team <b>PandaBear</b> · Mariia &amp; G-Den</span><span>04 / Just ask</span></div>
+
+  <div class="a-head">
+    <div class="kicker">Talk to it</div>
+    <h1>Just <em>ask</em> it.</h1>
+  </div>
+
+  <div class="a-dev">
+    <svg width="600" height="600" viewBox="0 0 600 600">
+      <!-- sound waves -->
+      <g fill="none" stroke-linecap="round" stroke-width="9">
+        <path d="M78 230 a 110 110 0 0 0 0 140" stroke="#B9AEF0"/>
+        <path d="M48 200 a 150 150 0 0 0 0 200" stroke="#D9D2F8"/>
+        <path d="M522 230 a 110 110 0 0 1 0 140" stroke="#FFC23D"/>
+        <path d="M552 200 a 150 150 0 0 1 0 200" stroke="#FFE3A0"/>
+      </g>
+      <!-- device -->
+      <rect x="120" y="110" width="360" height="380" rx="30" fill="#14161b"/>
+      <rect x="120" y="110" width="360" height="380" rx="30" fill="none" stroke="#3d414b" stroke-width="2"/>
+      <rect x="140" y="132" width="320" height="320" rx="38" fill="#2443D6"/>
+      <circle cx="172" cy="166" r="10" fill="#FFC23D"/>
+      <text x="190" y="175" font-family="Courier Prime, JetBrains Mono, monospace" font-size="24" fill="#fff">foyer</text>
+      <text x="300" y="232" text-anchor="middle" font-family="Courier Prime, JetBrains Mono, monospace" font-size="18" fill="#E6ECFF">Hold the button and speak</text>
+      <text x="300" y="312" text-anchor="middle" font-family="Courier Prime, JetBrains Mono, monospace" font-weight="700" font-size="40" fill="#fff">Listening...</text>
+      <rect x="175" y="372" width="250" height="20" rx="10" fill="#1A2F99"/>
+      <rect x="175" y="372" width="170" height="20" rx="10" fill="#DCE3FF"/>
+      <rect x="276" y="490" width="48" height="10" rx="4" fill="#2a2d34"/>
+      <ellipse cx="300" cy="545" rx="170" ry="16" fill="#2a2140" opacity=".12"/>
+    </svg>
+  </div>
+
+  <div class="a-list">
+    <div class="qa"><div class="ic"><svg width="54" height="54"><use href="#i-pin"/></svg></div>
+      <div class="q">“Where's the AI workshop?”</div>
+      <div class="ans"><div class="by"><i></i>foyer</div>Room 204, Level 2. Lift, turn left, third door.</div></div>
+    <div class="qa"><div class="ic"><svg width="54" height="54"><use href="#i-clock"/></svg></div>
+      <div class="q">“When is lunch?”</div>
+      <div class="ans"><div class="by"><i></i>foyer</div>13:45 in the food court. It just moved.</div></div>
+    <div class="qa"><div class="ic"><svg width="54" height="54"><use href="#i-wifi"/></svg></div>
+      <div class="q">“What's the Wi-Fi?”</div>
+      <div class="ans"><div class="by"><i></i>foyer</div>PAIH-Guest. The password is on your badge.</div></div>
+    <div class="qa"><div class="ic"><svg width="54" height="54"><use href="#i-human"/></svg></div>
+      <div class="q">“I can't find my registration.”</div>
+      <div class="ans human"><div class="by"><i></i>foyer · needs a human</div>I've told the staff. Please wait here.</div></div>
+  </div>
+
+  <div class="a-foot">
+    <span class="pill"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#2443D6"/><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Answers only from the event's data</span>
+    <span class="pill"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#7B6FD6"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>Never guesses</span>
+    <span class="pill"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#FFC23D"/><path d="M12 6.5v7" stroke="#141821" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="17" r="1.6" fill="#141821"/></svg>Hands off to staff</span>
+    <span class="pill agora">Powered by <b>Agora</b> Conversational AI</span>
+  </div>
+</section>
+
+<!-- ===================== THANK YOU ===================== -->
+<section class="slide" id="s9">
+  <div class="ty-left">
+    <div class="t-word" style="font-size:72px;letter-spacing:-2px;gap:16px"><svg width="70" height="70" viewBox="0 0 64 64"><path fill-rule="evenodd" fill="#2443D6" d="M8 60V30A24 24 0 0 1 56 30V50L62 60Z M20 60V32A12 12 0 0 1 44 32V60Z"/><circle cx="32" cy="41" r="5" fill="#FFC23D"/></svg>foyer</div>
+    <div class="ty-big" style="margin-top:40px">Thank <em>you</em>.</div>
+    <div class="ty-sub">Set up a <em>front desk</em> anywhere.</div>
+    <div class="ty-q"><i></i>Questions?</div>
+  </div>
+  <div class="ty-photo"><img src="device_lobby.png" alt="Foyer device on a reception desk"></div>
+  <div class="t-foot">
+    <span class="team"><i></i>Team <b>PandaBear</b> · Mariia &amp; G-Den</span>
+    <span>Physical AI Hackathon Malaysia · powered by <b style="color:var(--ink)">Agora</b></span>
+  </div>
+</section>
+
+<!-- ===================== APPENDIX A: ARCHITECTURE ===================== -->
+<section class="slide" id="sA">
+  <div class="brand"><svg width="44" height="44" viewBox="0 0 64 64"><path fill-rule="evenodd" fill="#2443D6" d="M8 60V30A24 24 0 0 1 56 30V50L62 60Z M20 60V32A12 12 0 0 1 44 32V60Z"/><circle cx="32" cy="41" r="5" fill="#FFC23D"/></svg>foyer</div>
+  <div class="pageno"><span class="team"><i></i>Team <b>PandaBear</b> · Mariia &amp; G-Den</span><span>A1 / Architecture</span></div>
+  <div style="position:absolute;left:96px;top:160px;width:1760px"><div class="kicker">Appendix A · Architecture</div><h1 style="font-size:76px">One <em>brain</em>, every channel.</h1></div>
+
+  <div class="ar-col ev"></div><div class="ar-lab" style="left:110px;top:338px;color:var(--slate)">At the event</div>
+  <div class="ar-col ag"></div><div class="ar-lab" style="left:676px;top:350px;color:var(--cobalt)">Agora cloud</div>
+  <div class="ar-col sv"></div><div class="ar-lab" style="left:1280px;top:350px;color:#3E338F">Foyer server · Next.js</div>
+
+  <div class="bx" style="left:96px;top:382px;width:470px;height:176px"><h3><svg width="34" height="34"><use href="#i-qr"/></svg>ESP-Mosaico</h3><p>Camera reads QR badges, screen shows status, push-to-talk mic + speaker</p><span class="pl">Lua</span><span class="pl">ESP32-S31</span></div>
+  <div class="bx" style="left:96px;top:578px;width:470px;height:176px"><h3><svg width="34" height="34"><use href="#i-mic"/></svg>Kiosk (any browser)</h3><p>Phone, tablet or laptop: voice + text chat, live captions</p><span class="pl y">Agora Web SDK · RTC</span></div>
+  <div class="bx" style="left:96px;top:774px;width:470px;height:176px"><h3><svg width="34" height="34"><use href="#i-dash"/></svg>Organizer dashboard</h3><p>Live arrivals, open cases, organizer chat for announcements</p><span class="pl">React · polls every 2 s</span></div>
+
+  <div class="bx" style="left:680px;top:400px;width:460px;height:150px"><h3>RTC voice channel</h3><p>Kiosk ↔ agent audio, low latency</p></div>
+  <div class="bx key" style="left:680px;top:640px;width:460px;height:280px"><h3>Conversational AI Engine</h3><p>Speech-to-text → turn detection → <b style="color:var(--ink)">our brain</b> → text-to-speech</p><span class="pl y">Deepgram STT</span><span class="pl y">MiniMax TTS</span><span class="pl v">started by agora-agents SDK</span><span class="pl v">custom LLM = /api/llm</span></div>
+
+  <div class="bx key" style="left:1284px;top:396px;width:510px;height:196px"><h3><span style="width:14px;height:14px;border-radius:50%;background:var(--signal);display:inline-block"></span>Foyer brain</h3><p>OpenAI-compatible /api/llm. Tool calling: check-in, schedule, directions, help request, announcements</p><span class="pl">OpenAI LLM</span><span class="pl y">never guesses facts</span></div>
+  <div class="bx" style="left:1284px;top:612px;width:510px;height:146px"><h3>Event data</h3><p>Attendees · schedule · rooms · FAQ · check-ins · cases · announcements</p><span class="pl">SQLite</span></div>
+  <div class="bx" style="left:1284px;top:778px;width:510px;height:146px"><h3>Device voice</h3><p>Clip → OpenAI speech-to-text → brain → OpenAI text-to-speech → Mosaico speaker</p></div>
+
+  <svg class="arw" width="1920" height="1080" viewBox="0 0 1920 1080">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#2443D6"/></marker>
+          <marker id="av" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#7B6FD6"/></marker></defs>
+    <!-- kiosk <-> RTC (voice) -->
+    <path d="M566 640 H 612 V 475 H 676" fill="none" stroke="#2443D6" stroke-width="3.5" marker-start="url(#ah)" marker-end="url(#ah)"/>
+    <!-- RTC <-> ConvoAI -->
+    <path d="M910 552 V 636" fill="none" stroke="#2443D6" stroke-width="3.5" marker-start="url(#ah)" marker-end="url(#ah)"/>
+    <!-- ConvoAI <-> brain (custom LLM) -->
+    <path d="M1142 760 H 1210 V 494 H 1280" fill="none" stroke="#2443D6" stroke-width="3.5" marker-start="url(#ah)" marker-end="url(#ah)"/>
+    <!-- Mosaico -> server: QR frames + voice clips (top lane) -->
+    <path d="M566 430 H 600 V 300 H 1700 V 326" fill="none" stroke="#7B6FD6" stroke-width="3.5" stroke-dasharray="9 7" marker-start="url(#av)" marker-end="url(#av)"/>
+    <!-- kiosk -> server: agent start + text chat (bottom lane) -->
+    <path d="M566 700 H 596 V 972 H 1540 V 954" fill="none" stroke="#7B6FD6" stroke-width="3.5" stroke-dasharray="9 7" marker-end="url(#av)"/>
+    <!-- dashboard <-> server (bottom lane, second) -->
+    <path d="M566 880 H 584 V 990 H 1640 V 954" fill="none" stroke="#7B6FD6" stroke-width="3.5" stroke-dasharray="3 7" stroke-linecap="round" marker-start="url(#av)" marker-end="url(#av)"/>
+  </svg>
+  <div class="lane" style="left:840px;top:286px">QR frames · voice clips (HTTPS)</div>
+  <div class="lane in" style="left:924px;top:578px">voice</div>
+  <div class="lane" style="left:690px;top:958px">kiosk: start agent · text chat</div>
+  <div class="lane" style="left:1040px;top:978px">dashboard: live stats · organizer chat</div>
+  <div class="lane sv" style="left:1190px;top:520px;transform:rotate(-90deg);transform-origin:left top;display:none">custom LLM</div>
+</section>
+
+<!-- ===================== APPENDIX B: TECH STACK ===================== -->
+<section class="slide" id="sB">
+  <div class="brand"><svg width="44" height="44" viewBox="0 0 64 64"><path fill-rule="evenodd" fill="#2443D6" d="M8 60V30A24 24 0 0 1 56 30V50L62 60Z M20 60V32A12 12 0 0 1 44 32V60Z"/><circle cx="32" cy="41" r="5" fill="#FFC23D"/></svg>foyer</div>
+  <div class="pageno"><span class="team"><i></i>Team <b>PandaBear</b> · Mariia &amp; G-Den</span><span>A2 / Tech stack</span></div>
+  <div style="position:absolute;left:96px;top:160px;width:1760px"><div class="kicker">Appendix B · Tech stack</div><h1 style="font-size:76px">What it's <em>built</em> with.</h1></div>
+
+  <div class="ts-grid">
+    <div class="tsc agora"><div class="hd"><div class="ic"><svg width="38" height="38"><use href="#i-mic"/></svg></div><h3>Voice · Agora</h3></div><ul>
+      <li><b>Conversational AI Engine</b>: real-time voice agent</li>
+      <li><b>agora-agents</b> TypeScript SDK 2.15 (server)</li>
+      <li><b>Agora Web SDK</b> (RTC) 4.24 in the kiosk</li>
+      <li>Deepgram nova-3 STT · MiniMax TTS via Agora</li>
+      <li>Custom LLM endpoint: our brain</li></ul></div>
+    <div class="tsc"><div class="hd"><div class="ic"><svg width="38" height="38"><use href="#i-lang"/></svg></div><h3>AI brain</h3></div><ul>
+      <li><b>OpenAI</b> LLM with tool calling</li>
+      <li>Tools: check-in, schedule, directions, help, announcements</li>
+      <li>OpenAI speech-to-text + TTS for device voice</li>
+      <li>Rule-based fallback when no AI key</li></ul></div>
+    <div class="tsc"><div class="hd"><div class="ic"><svg width="38" height="38"><use href="#i-qr"/></svg></div><h3>Hardware</h3></div><ul>
+      <li><b>ESP-Mosaico</b> (Espressif ESP32-S31)</li>
+      <li>ESP-Claw firmware, our <b>Lua</b> scripts</li>
+      <li>Camera, 480×480 touchscreen, mic, speaker</li>
+      <li>Any phone, tablet or laptop as a kiosk</li></ul></div>
+    <div class="tsc"><div class="hd"><div class="ic"><svg width="38" height="38"><use href="#i-dash"/></svg></div><h3>Web app</h3></div><ul>
+      <li><b>Next.js 15</b> (App Router) · React 19</li>
+      <li>TypeScript · Tailwind CSS 4</li>
+      <li>Recharts for live analytics</li>
+      <li>Kiosk, scanner, dashboard, badges</li></ul></div>
+    <div class="tsc"><div class="hd"><div class="ic"><svg width="38" height="38"><use href="#i-human"/></svg></div><h3>Data &amp; backend</h3></div><ul>
+      <li><b>SQLite</b> (better-sqlite3)</li>
+      <li>Next.js API routes</li>
+      <li>jsQR + sharp: QR from camera frames</li>
+      <li>qrcode: badges with random tokens</li></ul></div>
+    <div class="tsc"><div class="hd"><div class="ic"><svg width="38" height="38"><use href="#i-wifi"/></svg></div><h3>Ship &amp; tools</h3></div><ul>
+      <li>Cloudflare tunnel: public HTTPS for Agora</li>
+      <li>GitHub</li>
+      <li>Built with Claude Code</li>
+      <li>Fonts: Bricolage Grotesque, Atkinson Hyperlegible</li></ul></div>
+  </div>
+</section>
+
+<script>
+  // ?s=1 or ?s=2 shows one slide at 1920x1080 (used for PNG export / presenting).
+  const s = new URLSearchParams(location.search).get('s');
+  if (s) { document.body.classList.add('one'); document.getElementById('s' + s).classList.add('show'); }
+</script>
+</body>
+</html>

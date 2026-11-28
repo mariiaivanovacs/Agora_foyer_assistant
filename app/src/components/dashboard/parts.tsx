@@ -1,6 +1,9 @@
+"use client";
+
 import type { ReactNode } from "react";
 import type { Dashboard } from "@/lib/dashboard-types";
 import { IconDoor, IconFail, IconHelp, IconPeople, IconWait } from "./icons";
+import { LiveEdge, RollNumber, useBump } from "./live";
 
 export function clock(iso: string): string {
   return new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
@@ -79,35 +82,50 @@ export function Chip({ tone, children }: { tone: "ok" | "warn" | "fail" | "muted
   );
 }
 
-export function Tiles({ totals, onHelp }: { totals: Dashboard["totals"]; onHelp?: () => void }) {
+type TileSpec = {
+  label: string; n: number; icon: ReactNode; tone: string;
+  alert?: boolean; edge?: boolean; celebrate?: boolean; delay?: number;
+};
+
+function Tile({ t, live, onClick }: { t: TileSpec; live: boolean; onClick?: () => void }) {
+  // Only good news celebrates (a new registration or arrival), and only while registration is live.
+  const bumped = useBump(t.n);
+  const bump = live && !!t.celebrate && bumped;
+  const showEdge = live && !!t.edge && !t.alert;
+  const body = (
+    <>
+      {showEdge && <LiveEdge delay={t.delay} />}
+      <div className="flex items-start gap-1.5 text-[12px] leading-tight text-slate sm:items-center sm:gap-2 sm:text-[13px]">
+        <span className="hidden sm:inline" style={{ color: `var(${t.tone})` }}>{t.icon}</span>{t.label}
+      </div>
+      <div className="flex items-baseline gap-1.5">
+        <RollNumber value={t.n} bump={bump} className="font-display text-[26px] font-extrabold leading-[1.15] tabular-nums sm:text-[34px]" />
+        {t.celebrate && <span className="fy-plus font-mono text-[13px] font-bold text-ok" aria-hidden>+1</span>}
+      </div>
+    </>
+  );
+  const cls = `rounded-xl bg-card px-3 py-2 text-left sm:px-4 sm:py-2.5 ${showEdge ? "fy-live" : ""} ${bump ? "fy-bump" : ""}`;
+  const style = { border: t.alert ? "2px solid var(--signal)" : "1px solid var(--line)" };
+  return onClick ? (
+    <button onClick={onClick} className={`${cls} hover:brightness-95`} style={style} title="Show help requests">{body}</button>
+  ) : (
+    <div className={cls} style={style}>{body}</div>
+  );
+}
+
+export function Tiles({ totals, onHelp, live = false }: { totals: Dashboard["totals"]; onHelp?: () => void; live?: boolean }) {
   const notYet = Math.max(0, totals.registered - totals.checkedIn);
   const pct = totals.registered ? Math.round((totals.checkedIn / totals.registered) * 100) : 0;
-  const tiles = [
-    { label: "Registered", n: totals.registered, icon: <IconPeople size={18} />, tone: "--cobalt" },
-    { label: `In the venue · ${pct}%`, n: totals.checkedIn, icon: <IconDoor size={18} />, tone: "--ok", strong: true },
-    { label: "Still to come", n: notYet, icon: <IconWait size={18} />, tone: "--slate" },
-    { label: "Failed check-ins", n: totals.failedCheckins ?? 0, icon: <IconFail size={18} />, tone: "--fail" },
+  const tiles: TileSpec[] = [
+    { label: "Registered", n: totals.registered, icon: <IconPeople size={18} />, tone: "--cobalt", edge: true, celebrate: true, delay: 0 },
+    { label: `In the venue · ${pct}%`, n: totals.checkedIn, icon: <IconDoor size={18} />, tone: "--ok", edge: true, celebrate: true, delay: 1.5 },
+    { label: "Still to come", n: notYet, icon: <IconWait size={18} />, tone: "--slate", edge: true, delay: 3 },
+    { label: "Failed check-ins", n: totals.failedCheckins ?? 0, icon: <IconFail size={18} />, tone: "--fail", edge: true, delay: 4.5 },
     { label: "Asking for help", n: totals.openHelp, icon: <IconHelp size={18} />, tone: "--warn", alert: totals.openHelp > 0 },
   ];
   return (
-    <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
-      {tiles.map((t) => {
-        const body = (
-          <>
-            <div className="flex items-center gap-2 text-[13px] text-slate">
-              <span style={{ color: `var(${t.tone})` }}>{t.icon}</span>{t.label}
-            </div>
-            <div className="font-display text-[34px] font-extrabold leading-[1.1] tabular-nums">{t.n}</div>
-          </>
-        );
-        const cls = "rounded-xl bg-card px-4 py-2.5 text-left";
-        const style = { border: t.alert ? "2px solid var(--signal)" : "1px solid var(--line)" };
-        return t.alert && onHelp ? (
-          <button key={t.label} onClick={onHelp} className={`${cls} hover:brightness-95`} style={style} title="Show help requests">{body}</button>
-        ) : (
-          <div key={t.label} className={cls} style={style}>{body}</div>
-        );
-      })}
+    <div className="grid grid-cols-3 gap-2 sm:gap-2.5 lg:grid-cols-5">
+      {tiles.map((t) => <Tile key={t.tone} t={t} live={live} onClick={t.alert && onHelp ? onHelp : undefined} />)}
     </div>
   );
 }

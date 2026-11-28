@@ -9,7 +9,10 @@ export async function GET(req: NextRequest) {
   const i = Number(req.nextUrl.searchParams.get("i") || "0");
   const s = ptt.get(sid);
   if (!s?.reply) return NextResponse.json({ error: "no audio" }, { status: 404 });
-  const chunk = s.reply.subarray(i * CHUNK_BYTES, (i + 1) * CHUNK_BYTES);
+  // optional &size=<bytes> (even, 2000..120000) so the device can fetch the reply in a few big pieces
+  const reqSize = Number(req.nextUrl.searchParams.get("size") || "0");
+  const size = reqSize >= 2000 && reqSize <= 120000 ? reqSize - (reqSize % 2) : CHUNK_BYTES;
+  const chunk = s.reply.subarray(i * size, (i + 1) * size);
   if (req.nextUrl.searchParams.get("format") === "raw") {
     return new NextResponse(new Uint8Array(chunk), { headers: { "content-type": "application/octet-stream" } });
   }

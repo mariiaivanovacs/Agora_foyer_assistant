@@ -44,3 +44,10 @@ Open http://localhost:3100. The SQLite database (`data/foyer.db`) creates itself
 | `GET /api/health` | Status: brain mode, voice configured |
 
 Architecture and requirements: `../ARCHITECTURE.md`.
+
+## Device (ESP-Mosaico)
+
+- Program: `/nand/foyer_v2.lua` on the device, running as Lua job `foyer`. Source in `other_work/esp_mosaico/foyer_v2.lua`. The old `foyer_lv.lua` is kept for rollback.
+- Screens: Home (QR / Ask) → QR camera → result, or Ask → Listening → Thinking → Answer. Back on every screen. Spec: `../DEVICE_SCREENS.md`.
+- Server address: laptop LAN first, then the trycloudflare tunnel if the LAN fails.
+- **If the device reboots,** start the jobs `up`, `rd` and `foyer` again (ask the device session, or run them from the device console).

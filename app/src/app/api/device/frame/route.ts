@@ -5,6 +5,7 @@ import { pointExists } from "@/lib/db";
 import { checkInByToken } from "@/lib/tools";
 import { currentScreen, screenFor, setScreen } from "@/lib/screen";
 import { deviceAllowed } from "@/lib/auth";
+import { attachPhotoToLatestScan } from "@/lib/scan-photos";
 
 export const runtime = "nodejs";
 
@@ -52,6 +53,7 @@ export async function POST(req: NextRequest) {
   recent.set(key, Date.now());
 
   const outcome = checkInByToken(code, point, "qr");
+  await attachPhotoToLatestScan(point, buf); // proof photo for the dashboard (memory only, 10 min)
   const screen = screenFor(outcome, point);
   setScreen(point, screen);
   return NextResponse.json({ qr: true, outcome: outcome.status, screen });

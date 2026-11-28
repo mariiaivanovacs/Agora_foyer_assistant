@@ -24,12 +24,27 @@ export function wavFromPcm16(pcm: Buffer, rate: number): Buffer {
   return Buffer.concat([h, pcm]);
 }
 
+const STT_PROMPT = "Event front desk. Words: Foyer, workshop, Room 204, Room 205, hardware lab, Hall A, judging, registration, QR code, Wi-Fi, FY code.";
+
+// On silence, transcription models tend to echo the prompt back. Treat that (or a near copy) as nothing heard.
+export function isPromptEcho(text: string): boolean {
+  const norm = (x: string) => x.toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+  const t = norm(text);
+  if (!t) return true;
+  const p = norm(STT_PROMPT);
+  if (p.startsWith(t.slice(0, 25)) || t.includes("event front desk") || t.startsWith("words foyer")) return true;
+  const pw = new Set(p.split(" "));
+  const tw = t.split(" ");
+  const overlap = tw.filter((w) => pw.has(w)).length / tw.length;
+  return tw.length >= 5 && overlap > 0.8;
+}
+
 export async function speechToText(pcm: Buffer, rate: number): Promise<string> {
   const form = new FormData();
   form.append("file", new Blob([new Uint8Array(wavFromPcm16(pcm, rate))], { type: "audio/wav" }), "speech.wav");
   form.append("model", STT_MODEL);
   form.append("language", "en");
-  form.append("prompt", "Event front desk. Words: Foyer, workshop, Room 204, Room 205, hardware lab, Hall A, judging, registration, QR code, Wi-Fi, FY code.");
+  form.append("prompt", STT_PROMPT);
   const r = await fetch(`${BASE}/audio/transcriptions`, {
     method: "POST",
     headers: { Authorization: `Bearer ${process.env.LLM_API_KEY}` },
@@ -37,7 +52,8 @@ export async function speechToText(pcm: Buffer, rate: number): Promise<string> {
   });
   if (!r.ok) throw new Error(`STT ${r.status}: ${(await r.text()).slice(0, 200)}`);
   const d = await r.json();
-  return String(d.text || "").trim();
+  const text = String(d.text || "").trim();
+  return isPromptEcho(text) ? "" : text;
 }
 
 // Linear resample of PCM16 mono.

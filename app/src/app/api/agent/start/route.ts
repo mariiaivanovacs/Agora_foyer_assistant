@@ -15,8 +15,14 @@ export async function POST(req: NextRequest) {
   // Public address Agora will call. Env wins; otherwise use the HTTPS address the kiosk was opened on (tunnel/VPS).
   const fwdHost = req.headers.get("x-forwarded-host") || req.headers.get("host") || "";
   const fwdProto = req.headers.get("x-forwarded-proto") || "";
+  let fileUrl = "";
+  try {
+    // Non-secret: the current public tunnel address, so the kiosk on localhost can still start voice.
+    fileUrl = (await import("node:fs")).readFileSync((await import("node:path")).join(process.cwd(), "data", "public-url.txt"), "utf8").trim();
+  } catch {}
   const publicUrl =
     process.env.PUBLIC_BASE_URL ||
+    fileUrl ||
     (fwdProto === "https" && fwdHost && !/^(localhost|127\.|172\.|192\.168\.|10\.)/.test(fwdHost) ? `https://${fwdHost}` : "");
   if (!appId || !appCertificate) {
     return NextResponse.json({ error: "voice_not_configured", detail: "AGORA_APP_ID / AGORA_APP_CERTIFICATE missing" }, { status: 503 });

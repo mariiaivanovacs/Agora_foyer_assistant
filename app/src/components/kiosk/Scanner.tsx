@@ -7,6 +7,19 @@ type Screen = { state: string; title: string; subtitle: string; color: string; c
 
 // Backup for the ESP-Mosaico: any phone/laptop camera becomes the QR reader.
 // Also works as a big "device screen" for the demo.
+function snapshot(c: HTMLCanvasElement): string | undefined {
+  try {
+    const w = Math.min(480, c.width), h = Math.round((c.height * w) / c.width);
+    const small = document.createElement("canvas");
+    small.width = w;
+    small.height = h;
+    small.getContext("2d")!.drawImage(c, 0, 0, w, h);
+    return small.toDataURL("image/jpeg", 0.7);
+  } catch {
+    return undefined;
+  }
+}
+
 export default function Scanner({ point }: { point: string }) {
   const video = useRef<HTMLVideoElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -40,7 +53,8 @@ export default function Scanner({ point }: { point: string }) {
               const r = await fetch("/api/checkin", {
                 method: "POST",
                 headers: { "content-type": "application/json" },
-                body: JSON.stringify({ code: qr.data, point }),
+                // Camera photo as proof for the organizer dashboard (server keeps it 10 min, in memory).
+                body: JSON.stringify({ code: qr.data, point, photo: snapshot(c) }),
               });
               const data = await r.json();
               if (data.screen) setScreen(data.screen);

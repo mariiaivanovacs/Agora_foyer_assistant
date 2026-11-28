@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Foyer · How it works</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--cobalt:#2443D6;--signal:#FFC23D;--ink:#141821;--paper:#F5F6F2;--slate:#5A6372;--line:#DCE0E6}
+*{box-sizing:border-box}html,body{margin:0;background:var(--paper)}
+.s{width:1920px;height:1080px;position:relative;overflow:hidden;font-family:'Atkinson Hyperlegible';color:var(--ink)}
+.brand{position:absolute;left:96px;top:64px;display:flex;gap:14px;align-items:center;font:800 40px 'Bricolage Grotesque'}
+.pg{position:absolute;right:96px;top:72px;font:22px 'JetBrains Mono';color:var(--slate)}
+.k{position:absolute;left:96px;top:150px;font:24px 'JetBrains Mono';color:var(--cobalt);letter-spacing:2px}
+h1{position:absolute;left:96px;top:180px;margin:0;font:800 72px 'Bricolage Grotesque';letter-spacing:-2px}
+h1 em{font-style:normal;color:var(--cobalt)}
+.zone{position:absolute;top:330px;height:600px;border-radius:30px;border:2px dashed #C9CEDA;padding:22px}
+.zt{font:22px 'JetBrains Mono';color:var(--slate);letter-spacing:1.5px;text-transform:uppercase}
+.zone.agora{border:2px solid #CBD5FB;background:#EEF1FD}
+.b{position:absolute;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:18px 22px}
+.b h3{margin:0;font:800 30px 'Bricolage Grotesque'}.b p{margin:6px 0 0;font-size:21px;color:var(--slate);line-height:1.3}
+.b.hl{border:2.5px solid var(--cobalt)}
+.pill{display:inline-block;margin:8px 6px 0 0;padding:4px 12px;border-radius:999px;background:#F1F2F6;font:17px 'JetBrains Mono'}
+svg.ar{position:absolute;inset:0;pointer-events:none}
+.lab{position:absolute;font:18px 'JetBrains Mono';color:var(--slate);background:var(--paper);padding:2px 8px;border-radius:6px}
+.foot{position:absolute;left:96px;right:96px;bottom:50px;display:flex;gap:16px;align-items:center;font-size:26px;color:var(--slate)}
+.dot{width:16px;height:16px;border-radius:50%;background:var(--signal);display:inline-block}
+</style></head><body><div class="s">
+<div class="brand"><svg width="44" height="44" viewBox="0 0 64 64"><path fill-rule="evenodd" fill="#2443D6" d="M8 60V30A24 24 0 0 1 56 30V50L62 60Z M20 60V32A12 12 0 0 1 44 32V60Z"/><circle cx="32" cy="41" r="5" fill="#FFC23D"/></svg>foyer</div>
+<div class="pg">04 / How it works</div>
+<div class="k">UNDER THE HOOD</div>
+<h1>Real-time voice, <em>our own brain</em>, any device.</h1>
+
+<div class="zone" style="left:96px;width:470px"><div class="zt">At the event</div></div>
+<div class="b" style="left:126px;top:400px;width:410px"><h3>ESP-Mosaico</h3><p>Camera reads QR badges · screen shows status · mic + speaker</p><span class="pill">Lua · ESP32-S31</span></div>
+<div class="b" style="left:126px;top:600px;width:410px"><h3>Kiosk (any browser)</h3><p>Phone, tablet or laptop · voice + text</p><span class="pill">Agora Web SDK</span></div>
+<div class="b" style="left:126px;top:780px;width:410px"><h3>Organizer dashboard</h3><p>Live arrivals, open cases, announcement chat</p></div>
+
+<div class="zone agora" style="left:640px;width:560px"><div class="zt" style="color:var(--cobalt)">Agora cloud</div></div>
+<div class="b" style="left:670px;top:430px;width:500px"><h3>RTC voice channel</h3><p>Low-latency audio between the kiosk and the agent</p></div>
+<div class="b hl" style="left:670px;top:630px;width:500px"><h3>Conversational AI Engine</h3><p>Speech-to-text → turn detection → text-to-speech</p><span class="pill">brain = custom LLM endpoint</span></div>
+
+<div class="zone" style="left:1274px;width:550px"><div class="zt">Foyer server</div></div>
+<div class="b hl" style="left:1304px;top:400px;width:490px"><h3>Foyer brain</h3><p>OpenAI-compatible endpoint · tool calling: check-in, schedule, directions, help request</p><span class="pill">never guesses facts</span></div>
+<div class="b" style="left:1304px;top:600px;width:490px"><h3>Event data</h3><p>Attendees · schedule · rooms · FAQ · check-ins · cases</p><span class="pill">SQLite</span></div>
+<div class="b" style="left:1304px;top:790px;width:490px"><h3>Device voice</h3><p>Speech-to-text → brain → speech, streamed to the Mosaico</p></div>
+
+<svg class="ar" viewBox="0 0 1920 1080"><defs><marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#2443D6"/></marker></defs>
+<g stroke="#2443D6" stroke-width="3" fill="none">
+<path d="M536 660 L 610 660 L 610 485 L 666 485" marker-end="url(#m)" marker-start="url(#m)"/>
+<path d="M920 525 L 920 626" marker-end="url(#m)" marker-start="url(#m)"/>
+<path d="M1170 690 L 1240 690 L 1240 470 L 1300 470" marker-end="url(#m)" marker-start="url(#m)"/>
+<path d="M1550 560 L 1550 596" marker-end="url(#m)" marker-start="url(#m)"/>
+<path d="M536 450 L 600 450 L 600 300 L 1250 300 L 1250 860 L 1300 860" stroke-dasharray="8 8" marker-end="url(#m)" marker-start="url(#m)"/>
+<path d="M536 830 L 620 830 L 620 960 L 1260 960 L 1260 680 L 1300 680" stroke-dasharray="8 8" marker-end="url(#m)" marker-start="url(#m)"/>
+</g></svg>
+<div class="lab" style="left:690px;top:286px">QR frames · voice clips (HTTPS)</div>
+<div class="lab" style="left:780px;top:946px">live stats · organizer commands</div>
+
+<div class="foot"><span class="dot"></span>Next: Agora's voice running directly on the device, and a network of reception points sharing one event.</div>
+</div></body></html>

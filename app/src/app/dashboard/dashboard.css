@@ -1,0 +1,10 @@
+/* Dashboard-only token: failed check-ins. Not in the brand book palette; red is kept apart from
+   needs-a-human amber so "scan failed" and "person waiting" never look the same. */
+:root {
+  --fail: #b42318;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fail: #f07a6e;
+  }
+}

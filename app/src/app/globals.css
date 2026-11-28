@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* Foyer brand tokens (brand book). Shared by kiosk, scanner, dashboard. */
+:root {
+  --cobalt: #2443d6;
+  --signal: #ffc23d;
+  --ink: #141821;
+  --paper: #f5f6f2;
+  --card: #ffffff;
+  --slate: #5a6372;
+  --line: #dce0e6;
+  --ok: #1f8a5b;
+  --warn: #b7791f;
+  --on-cobalt: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cobalt: #6d86ff;
+    --ink: #eef0f4;
+    --paper: #10131a;
+    --card: #181c25;
+    --slate: #a3abb9;
+    --line: #2a303c;
+    --ok: #4cc38a;
+    --warn: #e0a84a;
+    --on-cobalt: #10131a;
+  }
+}
+
+@theme inline {
+  --color-cobalt: var(--cobalt);
+  --color-signal: var(--signal);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-slate: var(--slate);
+  --color-line: var(--line);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --font-display: var(--font-bricolage);
+  --font-sans: var(--font-atkinson);
+  --font-mono: var(--font-jetbrains);
+}
+
+html,
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-atkinson), system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+}

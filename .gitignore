@@ -1,0 +1,19 @@
+# secrets and local config
+.env*
+!.env.example
+**/.env*
+!**/.env.example
+**/.agora/
+
+# build / deps / local data
+node_modules/
+**/node_modules/
+.next/
+**/.next/
+**/data/
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+
+# tool scratch
+.gstack/

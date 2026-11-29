@@ -9,6 +9,14 @@ Organizers often run events in different venues, and they can't do a full, heavy
 
 Foyer is a small reception point you can put at any door. An ESP-Mosaico device scans QR badges and answers questions by voice. A kiosk page gives the same help as text or voice, and organizers watch arrivals, help requests and announcements live on one dashboard. Built at the Physical AI Hackathon Malaysia (Agora).
 
+**▶ [Demo video on YouTube](https://www.youtube.com/watch?v=OnyEaMsyxZo)** · **[Presentation (PDF)](slides/Foyer_PandaBear.pdf)** · Team PandaBear
+
+## Screens
+
+![Foyer screens: device flow, kiosk and organizer dashboard](docs/screens/screens.png)
+
+Device: Home → **QR** (camera, result) or **Ask** (listening, thinking, spoken answer), with Back on every screen. Kiosk: voice through Agora Conversational AI plus text chat. Dashboard: Live, Participants and Analytics. The image is drawn from [`docs/screens/screens.html`](docs/screens/screens.html); flow details are in [`DEVICE_SCREENS.md`](DEVICE_SCREENS.md).
+
 ## Requirements
 
 - Node.js with npm (the app ships a `package-lock.json`)
@@ -128,7 +136,7 @@ The device records push-to-talk audio and uploads it in small base64 parts. The 
 - **A network of doors**: many Foyer points sharing one event memory, so a lost bag reported at one door can be claimed at another.
 - **Real room presence**: today the venue view counts check-ins per reception point. Check-in points at hall doors would show who is in which hall right now.
 - **Staff workflow**: claim a help request on the server (today *I'm on it* lives in one browser), add notes, and measure time to resolve.
-- **Answers on the device screen**: the server already sends the last voice answer in the device screen data. The device script still has to draw it.
+- **Agora on the device itself**: today the Mosaico's own mic goes through server-side speech-to-text and text-to-speech. Next is running the Agora voice agent directly on the board.
 - **Hardened privacy**: an opt-out for scan photos, and a shorter photo lifetime for public events.
 - **Setup in minutes**: import attendees and the schedule from a CSV or an event platform instead of the seed data.
 
@@ -146,3 +154,4 @@ There is no automated test suite yet.
 - [`ARCHITECTURE.md`](ARCHITECTURE.md): requirements, data model, flows and brand rules
 - [`app/README.md`](app/README.md): API routes and device notes
 - [`DEVICE_SCREENS.md`](DEVICE_SCREENS.md): the device's screen flow
+- [`device/foyer.lua`](device/foyer.lua): the ESP-Mosaico program (Lua on ESP-Claw firmware). Runs on the device as `/nand/foyer_v2.lua`, job `foyer`; set the server address in `SERVERS` at the top

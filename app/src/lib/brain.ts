@@ -57,7 +57,7 @@ async function callLlm(messages: ChatMessage[]) {
 
 async function llmAnswer(history: ChatMessage[], pointId: string | null, brief = false): Promise<BrainReply> {
   const msgs: ChatMessage[] = [{ role: "system", content: systemPrompt(brief) }, ...history.filter((m) => m.role !== "system")];
-  if (brief) msgs.push({ role: "system", content: "Answer in at most 2 short sentences, under 35 words total. Room + one key step + time. No full step lists." });
+  if (brief) msgs.push({ role: "system", content: "Answer in at most 2 short sentences, under 35 words total. Answer exactly what was asked. For directions, give the room and one key step (no full step lists); add a session time only if they asked about a session. For general questions (like the current time), just answer plainly." });
   let topic = "faq";
   let needsHuman = false;
   for (let round = 0; round < 4; round++) {
